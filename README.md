@@ -1,4 +1,4 @@
-# Unofficial Elements — AU / VST3 port (work in progress)
+# Unofficial Elements — AU / VST3 port
 
 A plugin wrapper around the Mutable Instruments **Elements** DSP, taken from the open-source release
 (`pichenettes/eurorack`, `elements/dsp` + `elements/resources.cc`, and `stmlib/` at the commit that repo pins, `e3bd7c9`).
@@ -83,8 +83,8 @@ multiplied by the contour envelope, so it is silent unless a gate is high. Both 
   bounded, non-silent output. The string model's pitch measures +1.4 cents from 220 Hz for MIDI 57 (autocorrelation), and a legato
   retrigger produces a new attack. `sweep_test` (model/voice switching on junk-filled heap memory at three sample rates) shows no
   silent, stuck or non-finite segments.
-* **Not yet verified:** the GitHub Actions macOS build (AU + VST3) of this repo, loading in Logic on the M4 Mac mini and on the Intel Mac
-  (macOS 12.7), MIDI playing in Logic, the Side Chain route, and above all a careful A/B of how closely it sounds like the hardware.
+* **Confirmed by the owner (Oct 2026):** the macOS build passes; it loads and works in Logic on the M4 Mac mini and the Intel Mac (macOS 12.7); Pitch Snap (0.2.0) "all sounds great".
+* **Not yet verified:** the Side Chain route (Audio Input fed from another track), and above all a careful A/B of how closely it sounds like the hardware.
   The automated tests check "not broken" and "in tune", not "sounds right".
 * The control names and the strike/blow descriptions come from the firmware source, not from listening.
 * The UI is a basic custom panel (knobs, menus). It is functional rather than polished.
