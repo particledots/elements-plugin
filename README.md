@@ -1,8 +1,10 @@
 # Chladni (was Unofficial Elements) — AU / VST3 port
 
 Version 0.3.0 gave the plug-in its new name and a new look (the "gold sections" panel). Only the look changed: the controls,
-the sound, the plug-in codes and saved projects are as in 0.2.0. Status of 0.3.0: built and checked by the check program below;
-not yet tested in Logic.
+the sound, the plug-in codes and saved projects are as in 0.2.0. Status of 0.3.0: built and checked by the check program below
+(GitHub Actions run 46902745810, green); confirmed by the owner on 2 Dec 2026 against the five-step Intel Mac list (new name, old
+project, panel at 75/100/200%, model, Pitch Snap, Gate and Reverb Freeze): "everything works and looks good". The Mac was not
+named in his reply and the M4 Mac mini was not reported separately.
 
 A plugin wrapper around the Mutable Instruments **Elements** DSP, taken from the open-source release
 (`pichenettes/eurorack`, `elements/dsp` + `elements/resources.cc`, and `stmlib/` at the commit that repo pins, `e3bd7c9`).
@@ -88,7 +90,8 @@ multiplied by the contour envelope, so it is silent unless a gate is high. Both 
   retrigger produces a new attack. `sweep_test` (model/voice switching on junk-filled heap memory at three sample rates) shows no
   silent, stuck or non-finite segments.
 * **Confirmed by the owner (Oct 2026):** the macOS build passes; it loads and works in Logic on the M4 Mac mini and the Intel Mac (macOS 12.7); Pitch Snap (0.2.0) "all sounds great".
-* **Not yet verified:** the Side Chain route (Audio Input fed from another track), and above all a careful A/B of how closely it sounds like the hardware.
+* **Confirmed by the owner (29 Nov 2026, both Macs):** Pitch Snap and the Side Chain route (Audio Input fed from another track).
+* **Not verified:** a careful A/B of how closely it sounds like the hardware (none planned).
   The automated tests check "not broken" and "in tune", not "sounds right".
 * The control names and the strike/blow descriptions come from the firmware source, not from listening.
 
