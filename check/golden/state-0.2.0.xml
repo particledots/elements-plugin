@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<STATE>
+  <PARAM id="audio_route" value="1.0"/>
+  <PARAM id="blow_level" value="0.2699999809265137"/>
+  <PARAM id="blow_meta" value="0.8299999833106995"/>
+  <PARAM id="blow_timbre" value="0.1400000005960464"/>
+  <PARAM id="bow_level" value="0.3100000023841858"/>
+  <PARAM id="bow_timbre" value="0.6200000047683716"/>
+  <PARAM id="brightness" value="0.7199999690055847"/>
+  <PARAM id="contour" value="0.449999988079071"/>
+  <PARAM id="damping" value="0.3299999833106995"/>
+  <PARAM id="fine" value="-0.75"/>
+  <PARAM id="freeze" value="1.0"/>
+  <PARAM id="gate_btn" value="1.0"/>
+  <PARAM id="geometry" value="0.5699999928474426"/>
+  <PARAM id="model" value="2.0"/>
+  <PARAM id="mono_out" value="1.0"/>
+  <PARAM id="ominous" value="1.0"/>
+  <PARAM id="pitch_snap" value="2.0"/>
+  <PARAM id="position" value="0.4799999892711639"/>
+  <PARAM id="space" value="0.85999995470047"/>
+  <PARAM id="strength" value="0.6399999856948853"/>
+  <PARAM id="strike_level" value="0.6599999666213989"/>
+  <PARAM id="strike_meta" value="0.3799999952316284"/>
+  <PARAM id="strike_timbre" value="0.9099999666213989"/>
+  <PARAM id="transpose" value="7.0"/>
+  <PARAM id="vel_strength" value="0.0"/>
+</STATE>

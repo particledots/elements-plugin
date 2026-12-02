@@ -1,5 +1,6 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <atomic>
 #include "ElementsEngine.h"
 
 class ElementsAudioProcessor : public juce::AudioProcessor
@@ -36,11 +37,19 @@ public:
     static const juce::StringArray& modelNames();
     static const juce::StringArray& routeNames();
 
+    // The panel's zoom (saved with the project, not a control). Index into kZooms.
+    static constexpr int kNumZooms = 5;
+    static constexpr float kZooms[kNumZooms] = { 0.75f, 1.0f, 1.25f, 1.5f, 2.0f };
+    static constexpr int kDefaultZoom = 1;
+    int getZoom() const { return zoom.load(); }
+    void setZoom (int z) { zoom = juce::jlimit (0, kNumZooms - 1, z); }
+
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     ElementsEngine::Params readParams() const;
 
     ElementsEngine engine;
+    std::atomic<int> zoom { kDefaultZoom };
 
     // MIDI state: a last-note-priority stack of held keys, as a mono synth would keep.
     struct Held { int note; float vel; };

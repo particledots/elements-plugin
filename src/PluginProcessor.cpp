@@ -200,14 +200,21 @@ juce::AudioProcessorEditor* ElementsAudioProcessor::createEditor()
 
 void ElementsAudioProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
-    if (auto xml = apvts.copyState().createXml()) copyXmlToBinary (*xml, dest);
+    if (auto xml = apvts.copyState().createXml())
+    {
+        xml->setAttribute ("zoom", zoom.load());          // the panel size; projects saved before 0.3.0 have none (default 100%)
+        copyXmlToBinary (*xml, dest);
+    }
 }
 
 void ElementsAudioProcessor::setStateInformation (const void* data, int size)
 {
     if (auto xml = getXmlFromBinary (data, size))
         if (xml->hasTagName (apvts.state.getType()))
+        {
+            if (xml->hasAttribute ("zoom")) setZoom (xml->getIntAttribute ("zoom", kDefaultZoom));
             apvts.replaceState (juce::ValueTree::fromXml (*xml));
+        }
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new ElementsAudioProcessor(); }

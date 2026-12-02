@@ -1,11 +1,15 @@
-# Unofficial Elements — AU / VST3 port
+# Chladni (was Unofficial Elements) — AU / VST3 port
+
+Version 0.3.0 gave the plug-in its new name and a new look (the "gold sections" panel). Only the look changed: the controls,
+the sound, the plug-in codes and saved projects are as in 0.2.0. Status of 0.3.0: built and checked by the check program below;
+not yet tested in Logic.
 
 A plugin wrapper around the Mutable Instruments **Elements** DSP, taken from the open-source release
 (`pichenettes/eurorack`, `elements/dsp` + `elements/resources.cc`, and `stmlib/` at the commit that repo pins, `e3bd7c9`).
 Not a Mutable Instruments product. Don't contact Emilie Gillet or Mutable Instruments about it.
 
 ## Easiest: let GitHub build it
-`.github/workflows/build.yml` builds the AU and VST3 on a macOS runner; download `Elements-macOS` from the run's
+`.github/workflows/build.yml` builds the AU and VST3 on a macOS runner; download `Chladni-macOS` from the run's
 Artifacts (Actions tab > latest run). `INSTALL.txt` inside covers the install.
 Builds are universal (arm64 + x86_64), minimum macOS 11.
 
@@ -19,11 +23,11 @@ cmake --build build --config Release -j
 ```
 First configure downloads JUCE 8.0.6. With `COPY_PLUGIN_AFTER_BUILD` on, the AU lands in
 `~/Library/Audio/Plug-Ins/Components/` and the VST3 in `~/Library/Audio/Plug-Ins/VST3/`.
-It shows up as "particledots: Unofficial Elements". Like the Unofficial Rings plug-in, the AU is declared as a
+It shows up as "particledots: Chladni". Like the Wrongs plug-in, the AU is declared as a
 *MIDI-controlled effect* (`aumf`), so in Logic:
 
 * **To play it from a MIDI keyboard:** create a **Software Instrument** track, click the **Instrument** slot, and choose
-  *Audio Units > AU MIDI-controlled Effects > particledots: Unofficial Elements*.
+  *Audio Units > AU MIDI-controlled Effects > particledots: Chladni*.
 * **To excite it with another track's audio:** pick a routing in the Audio Input menu and choose the source track in the
   plug-in's Side Chain menu. Untested. Loading it in an ordinary **Audio FX** slot also works as a plain effect, but it gets
   no MIDI notes there.
@@ -87,7 +91,28 @@ multiplied by the contour envelope, so it is silent unless a gate is high. Both 
 * **Not yet verified:** the Side Chain route (Audio Input fed from another track), and above all a careful A/B of how closely it sounds like the hardware.
   The automated tests check "not broken" and "in tune", not "sounds right".
 * The control names and the strike/blow descriptions come from the firmware source, not from listening.
-* The UI is a basic custom panel (knobs, menus). It is functional rather than polished.
+
+## The panel (0.3.0)
+
+Black with gold hairlines, in framed sections: **Bow**, **Contour**, **Blow**, **Strike** (the exciters), **Resonator** (its four
+knobs, the Resonator Model list and Ominous Voice), **Space** (with Reverb Freeze and Mono Out), **Input** (Audio Input and Gate),
+**Pitch** (Transpose, Fine, Pitch Snap) and **Strength** (with Velocity > Strength). Cream knob caps sit inside gold range arcs;
+blue lamps are the only colour and mean "on" or "chosen". The knobs under Bow, Blow and Strike are labelled Level, Meta and Timbre
+because the frame says which exciter they belong to; their names in Logic are unchanged (Bow Level, Blow Meta ...).
+
+Gold flow lines show how the plug-in works, each read from the firmware code (`voice.cc`): Contour's envelope shapes the bow and the
+blow exciters (not the strike); the three exciters are summed into the resonator; the resonator goes into Space; Transpose + Fine
+(snapped) set the resonator's pitch. Strength and Audio Input also reach the exciters, but are not drawn (they feed three places).
+
+The window is 780 x 552 at 100%, with a Zoom menu (75% to 200%); the zoom is saved with the project as an extra attribute that
+older versions ignore and projects saved before 0.3.0 do without. The fixed artwork is drawn once into a stored picture; 30 times a
+second only the value texts under the knobs are redrawn (measured by the check: about a seventh of drawing the whole panel).
+
+`check/Check.cpp` (ElementsCheck, built with `-DELEMENTS_BUILD_PLUGIN=OFF -DELEMENTS_BUILD_CHECK=ON`, run by the build workflow on
+every push) checks without a host: the control list against the 0.2.0 one (`check/golden`, written from the 0.2.0 code before the
+restyle), a project saved by 0.2.0 loading, every control on the panel and live, every text fitting its place, the title fitting
+at every zoom (in the drawn pixels), clicks reaching the controls, and the drawing cost. `--snapshot <folder>` writes pictures of
+the panel (the workflow publishes them on the `panel-pictures` branch).
 
 ## Licensing
 

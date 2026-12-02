@@ -4,7 +4,8 @@
 # It finds every .component next to it, so the same file works for every plugin with no editing.
 # Installs the AU for all users in /Library/Audio/Plug-Ins/Components (Logic loads AU only). Does not install VST3.
 # Asks for the Mac password once. It touches only: the .component files next to this file,
-# the same-named copy in /Library/Audio/Plug-Ins/Components, and an old same-named copy in ~/Library/Audio/Plug-Ins/Components.
+# the same-named copy in /Library/Audio/Plug-Ins/Components, and an old same-named copy in ~/Library/Audio/Plug-Ins/Components
+# (and, for Chladni only, the old "Unofficial Elements.component" it replaces).
 cd "$(dirname "$0")" || exit 1
 SRC="$(pwd)"
 DEST="/Library/Audio/Plug-Ins/Components"
@@ -36,6 +37,11 @@ for C in "${COMPONENTS[@]}"; do
   rm -rf "$OLDDIR/$NAME"
   sudo rm -rf "$DEST/$NAME"
   sudo cp -R "$C" "$DEST/"
+  # Chladni is the old "Unofficial Elements" (same plug-in codes): remove the old copy so Logic does not list both.
+  if [ "$NAME" = "Chladni.component" ]; then
+    rm -rf "$OLDDIR/Unofficial Elements.component"
+    sudo rm -rf "$DEST/Unofficial Elements.component"
+  fi
   if [ -d "$DEST/$NAME" ]; then
     echo "Installed: $DEST/$NAME"
   else
